@@ -161,3 +161,34 @@ training_target_vectors = target_vectors[0:split_index]
 validation_input_vectors = input_vectors[split_index:]
 validation_target_vectors = target_vectors[split_index:]
 ```
+
+Set up your neural network (machine learning model):
+
+```
+from keras.layers.core import Dense
+from keras.models import Sequential
+from keras.optimizers import SGD
+
+num_hidden_nodes = 20
+model = Sequential()
+model.add(Dense(num_hidden_nodes, input_dim=num_tags, activation="relu"))
+model.add(Dense(num_categories, activation="softmax"))
+
+model.compile(
+    loss="categorical_crossentropy", optimizer=SGD(momentum=0.9), metrics=["accuracy"]
+)
+```
+
+Train the model:
+```
+model.fit(training_input_vectors, training_target_vectors, epochs=100)
+```
+
+Finally, evaluate the accuracy of your model on the training set and the validation set:
+
+```
+evaluation_scores = model.evaluate(validation_input_vectors, validation_target_vectors)
+
+for i, metric_name in enumerate(model.metrics_names):
+    print("Validation {}: {:.3f}".format(metric_name, evaluation_scores[i]))
+```
