@@ -136,3 +136,28 @@ Category id to index in target vector:
 The first video target category in vector form looks like this:
 [0, 0, 1]
 ```
+
+Next, let's vectorize all videos and put the vectors in numpy arrays. Numpy arrays are typically what ML models expect.
+
+```
+input_vectors = [vectorize_video_input(video) for video in videos]
+target_vectors = [vectorize_video_target(video) for video in videos]
+
+import numpy as np
+
+input_vectors = np.array(input_vectors)
+target_vectors = np.array(target_vectors)
+```
+
+Next, split up the dataset into two groups: Training data and validation data. Read about cross-validation here:
+
+[https://en.wikipedia.org/wiki/Cross-validation_(statistics)#Holdout_method](https://en.wikipedia.org/wiki/Cross-validation_(statistics)#Holdout_method)
+
+```
+training_fraction = 0.8  # use e.g. 80 % of data for training, 20 % for validation
+split_index = int(len(input_vectors) * training_fraction)
+training_input_vectors = input_vectors[0:split_index]
+training_target_vectors = target_vectors[0:split_index]
+validation_input_vectors = input_vectors[split_index:]
+validation_target_vectors = target_vectors[split_index:]
+```
