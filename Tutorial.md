@@ -122,6 +122,10 @@ def vectorize_video_target(video):
     if category_index is not None:
         target_vector[category_index] = 1
     return target_vector
+
+
+print('The first video target category in vector form looks like this:')
+print(vectorize_video_target(videos[0]))
 ```
 
 This will print something like this:
