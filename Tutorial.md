@@ -87,7 +87,7 @@ def vectorize_video_input(video):
     return input_vector
 
 
-print('The first video in vector form looks like this:')
+print('The first video input in vector form looks like this:')
 print(vectorize_video_input(videos[0]))
 ```
 
@@ -98,3 +98,41 @@ The first video in vector form looks like this:
 [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, ... , 0, 0, 0, 0, 0, 0, 0]
 ```
 
+We also need to vectorize the target data. In other words, the ground truth category must be vectorized. We can do that with a one-hot-vector.
+
+```
+with open(os.path.join("data", "categories.json")) as json_file:
+    categories = json.load(json_file)
+
+num_categories = len(categories)
+
+print("We have {} categories:".format(num_categories))
+pprint.pprint(categories)
+
+category_id_to_index = {
+    category["id"]: index for index, category in enumerate(categories)
+}
+print('Category id to index in target vector:')
+print(category_id_to_index)
+
+
+def vectorize_video_target(video):
+    target_vector = [0] * num_categories
+    category_index = category_id_to_index.get(video["target_category_id"], None)
+    if category_index is not None:
+        target_vector[category_index] = 1
+    return target_vector
+```
+
+This will print something like this:
+
+```
+We have 3 categories:
+[{'id': 1, 'name': 'Cats'},
+ {'id': 2, 'name': 'Magic'},
+ {'id': 3, 'name': 'Funny Gaming Clips'}]
+Category id to index in target vector:
+{1: 0, 2: 1, 3: 2}
+The first video target category in vector form looks like this:
+[0, 0, 1]
+```
