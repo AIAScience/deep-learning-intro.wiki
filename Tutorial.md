@@ -196,3 +196,5 @@ evaluation_scores = model.evaluate(validation_input_vectors, validation_target_v
 for i, metric_name in enumerate(model.metrics_names):
     print("Validation {}: {:.3f}".format(metric_name, evaluation_scores[i]))
 ```
+
+When you are ready to move on, check out the [Bonus assignments](https://github.com/AIAScience/deep-learning-intro/wiki/Bonus-assignments)
