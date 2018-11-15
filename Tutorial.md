@@ -56,7 +56,7 @@ We have 279 videos
  'topics': []}
 ```
 
-As you can see, each video has a number of `tags`. For simplicity, let's use `tags` as our only input to the machine learning model we are going to make. First, we need to calculate a set that contains tags we are dealing with. Add the following snippet of python code to your tutorial.py:
+As you can see, each video has a number of `tags`. For simplicity, let's use `tags` as our only input to the machine learning model we are going to make. First, we need to calculate the set of unique tags we are dealing with. Add the following snippet of python code to your tutorial.py:
 
 ```
 tags = set()
@@ -76,7 +76,7 @@ This should print something like
 We have 3184 unique tags
 ```
 
-Since machine learning models work on vectors/matrices/tensors (all collections of numbers), we need to make a vector representation of each video. We can do that with binary vectors, where each position represents one tag, and the number at that position (either 0 or 1) represents the presence of that tag on the video.
+Since machine learning models work on vectors/matrices/tensors (collections of numbers), we need to make a vector representation of each video. We can do that with a binary vector. The size of the vector will be equal to the number of unique tags. Each position in the vector will refer to a unique tag, and the number at that position (either 0 or 1) represents the presence of that tag in the video metadata.
 
 ```
 tag_to_index = {tag: index for index, tag in enumerate(tags)}
@@ -99,7 +99,7 @@ This will print something like this:
 
 ```
 The first video in vector form looks like this:
-[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, ... , 0, 0, 0, 0, 0, 0, 0]
+[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, ... <snipped for brevity> , 0, 0, 0, 0, 0, 0, 0]
 ```
 
 We also need to vectorize the target data. In other words, the ground truth category must be vectorized. We can do that with a one-hot-vector.
@@ -145,7 +145,7 @@ The first video target category in vector form looks like this:
 [0, 0, 1]
 ```
 
-Next, let's vectorize all videos and put the vectors in numpy arrays. Numpy arrays are typically what ML models expect.
+Next, let's vectorize all videos and put the vectors in numpy arrays. Numpy arrays are typically what ML models in Python expect.
 
 ```
 input_vectors = [vectorize_video_input(video) for video in videos]
