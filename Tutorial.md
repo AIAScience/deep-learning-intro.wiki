@@ -1,4 +1,8 @@
-Clone (or download) the [deep-learning-intro](https://github.com/iver56/deep-learning-intro) repository so you have a local copy. Inside the `deep-learning-intro` folder, create a file called `tutorial.py` and paste in the following code for importing the dataset:
+In this tutorial, we will create a simple video classifier model. It will input video metadata and output a category prediction. Here is some info on the dataset:
+
+https://github.com/AIAScience/deep-learning-intro/tree/master/data
+
+Ready to start coding? Great! Clone (or download) the [deep-learning-intro](https://github.com/iver56/deep-learning-intro) repository so you have a local copy. Inside the `deep-learning-intro` folder, create a file called `tutorial.py` and paste in the following code for importing the dataset:
 
 ```python
 import json
