@@ -3,7 +3,7 @@ https://www.anaconda.com/download/
 
 When Anaconda is installed, open "Anaconda Prompt" or any other terminal where you have `conda` available now.
 
-Run the following command to install Scikit-Learn, TensorFlow and Keras:
+Run the following command to install Scikit-Learn, TensorFlow and Keras (common machine learning libraries):
 
 * `conda install "python=3.6" "scipy=1.1" "h5py<3" "tensorflow=1.11" "Keras=2.2" "scikit-learn=0.20"`
 
