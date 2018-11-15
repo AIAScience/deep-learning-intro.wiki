@@ -102,7 +102,7 @@ The first video in vector form looks like this:
 [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, ... <snipped for brevity> , 0, 0, 0, 0, 0, 0, 0]
 ```
 
-We also need to vectorize the target data. In other words, the ground truth category must be vectorized. We can do that with a one-hot-vector.
+We also need to vectorize the target data. In other words, the ground truth category must be vectorized. We can do that with a one-hot-vector. A one-hot-vector is a list of numbers: One of the numbers is `1` (corresponds to the ground truth category), while the rest are `0`. Code:
 
 ```
 with open(os.path.join("data", "categories.json")) as json_file:
@@ -128,7 +128,7 @@ def vectorize_video_target(video):
     return target_vector
 
 
-print('The first video target category in vector form looks like this:')
+print('The first video target category in one-hot-vector form looks like this:')
 print(vectorize_video_target(videos[0]))
 ```
 
