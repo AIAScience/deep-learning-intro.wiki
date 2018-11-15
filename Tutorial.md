@@ -214,7 +214,7 @@ for i, metric_name in enumerate(model.metrics_names):
     print("Validation {}: {:.3f}".format(metric_name, evaluation_scores[i]))
 ```
 
-It'll print something like
+It'll print something like this (the numbers may vary from run to run):
 
 ```
 Validation loss: 0.754
