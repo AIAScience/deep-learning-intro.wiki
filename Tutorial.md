@@ -157,7 +157,20 @@ input_vectors = np.array(input_vectors)
 target_vectors = np.array(target_vectors)
 ```
 
-Next, split up the dataset into two groups: Training data and validation data. Read about cross-validation here:
+Now, if you want to inspect the numpy arrays, you can do that:
+```
+print("Input vectors:")
+print(input_vectors.dtype)
+print(input_vectors.shape)
+print(input_vectors)
+
+print("Target vectors:")
+print(target_vectors.dtype)
+print(target_vectors.shape)
+print(target_vectors)
+```
+
+Next, split up the dataset into two groups: Training data and validation data. You might want to read up on cross-validation here:
 
 [https://en.wikipedia.org/wiki/Cross-validation_(statistics)#Holdout_method](https://en.wikipedia.org/wiki/Cross-validation_(statistics)#Holdout_method)
 
