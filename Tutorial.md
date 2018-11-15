@@ -217,7 +217,7 @@ for i, metric_name in enumerate(model.metrics_names):
 Was the validation accuracy bad? Try to tweak the following parameters and see how much you can improve the validation accuracy:
 
 * `momentum` (keep it somewhere between 0 and 0.99)
-* `num_epochs` (keep it somewhere between 20 and 500)
+* `epochs` (keep it somewhere between 20 and 500)
 * `num_hidden_nodes` (keep it somewhere between 3 and 20)
 
 Here's an example of how we can get a prediction from the model, and compare it with the ground truth:
