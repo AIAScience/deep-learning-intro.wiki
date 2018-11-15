@@ -183,13 +183,13 @@ model.add(Dense(num_hidden_nodes, input_dim=num_tags, activation="relu"))
 model.add(Dense(num_categories, activation="softmax"))
 
 model.compile(
-    loss="categorical_crossentropy", optimizer=SGD(momentum=0.9), metrics=["accuracy"]
+    loss="categorical_crossentropy", optimizer=SGD(momentum=0.0), metrics=["accuracy"]
 )
 ```
 
 Train the model:
 ```
-model.fit(training_input_vectors, training_target_vectors, epochs=100)
+model.fit(training_input_vectors, training_target_vectors, epochs=50)
 ```
 
 Finally, evaluate the accuracy of your model on the training set and the validation set:
@@ -200,6 +200,12 @@ evaluation_scores = model.evaluate(validation_input_vectors, validation_target_v
 for i, metric_name in enumerate(model.metrics_names):
     print("Validation {}: {:.3f}".format(metric_name, evaluation_scores[i]))
 ```
+
+Was the validation accuracy bad? Try to tweak the following parameters and see how much you can improve the validation accuracy:
+
+* `momentum` (keep it somewhere between 0 and 0.99)
+* `num_epochs` (keep it somewhere between 20 and 500)
+* `num_hidden_nodes` (keep it somewhere between 3 and 20)
 
 Here's an example of how we can get a prediction from the model, and compare it with the ground truth:
 
@@ -216,6 +222,6 @@ print('Output vector: {}'.format(str(output_vector)))
 print('Target vector: {}'.format(str(target_vectors[-1])))
 ```
 
-If the model was wrong, why do you think it failed? What can you do to make your model more robust? Discuss with other people.
+If the model was wrong, why do you think it failed? What can you do to make your model more robust in this case? Discuss with other people.
 
 When you are ready to move on, check out the [Bonus assignments](https://github.com/AIAScience/deep-learning-intro/wiki/Bonus-assignments)
