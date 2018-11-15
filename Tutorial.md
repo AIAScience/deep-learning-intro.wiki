@@ -201,4 +201,19 @@ for i, metric_name in enumerate(model.metrics_names):
     print("Validation {}: {:.3f}".format(metric_name, evaluation_scores[i]))
 ```
 
+Here's an example of how we can get a prediction from the model, and compare it with the ground truth:
+
+```
+print('The last video (in the validation set):')
+pprint.pprint(videos[-1])
+
+output_vectors = model.predict(np.array([validation_input_vectors[-1]]))
+output_vector = output_vectors[0]
+
+print('Output vector: {}'.format(str(output_vector)))
+print('Target vector: {}'.format(str(validation_target_vectors[-1])))
+```
+
+If the model was wrong, why do you think it failed? What can you do to make your model more robust? Discuss with other people.
+
 When you are ready to move on, check out the [Bonus assignments](https://github.com/AIAScience/deep-learning-intro/wiki/Bonus-assignments)
