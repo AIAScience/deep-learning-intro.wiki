@@ -237,4 +237,4 @@ print('Target vector: {}'.format(str(target_vectors[-1])))
 
 If the model was wrong, why do you think it failed? What can you do to make your model more robust in this case? Discuss with other people.
 
-When you are ready to move on, check out the [Bonus assignments](https://github.com/AIAScience/deep-learning-intro/wiki/Bonus-assignments)
+Next, check out the [Bonus assignments](https://github.com/AIAScience/deep-learning-intro/wiki/Bonus-assignments)
