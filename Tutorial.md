@@ -214,6 +214,15 @@ for i, metric_name in enumerate(model.metrics_names):
     print("Validation {}: {:.3f}".format(metric_name, evaluation_scores[i]))
 ```
 
+It'll print something like
+
+```
+Validation loss: 0.754
+Validation acc: 0.625
+```
+
+A perfect validation loss would be 0, and a perfect validation accuracy would be 1 (or 100 %).
+
 Was the validation accuracy bad? Try to tweak the following parameters and see how much you can improve the validation accuracy:
 
 * `momentum` (keep it somewhere between 0 and 0.99)
