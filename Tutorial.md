@@ -205,7 +205,7 @@ Train the model:
 model.fit(training_input_vectors, training_target_vectors, epochs=50)
 ```
 
-Finally, evaluate the accuracy of your model on the training set and the validation set:
+Evaluate the accuracy of your model on the validation set:
 
 ```
 evaluation_scores = model.evaluate(validation_input_vectors, validation_target_vectors)
