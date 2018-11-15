@@ -9,4 +9,4 @@
     * Split the title into words
     * Remove punctuation, whitespace and perhaps numbers
     * Perhaps remove words that appear only once in the dataset?
-    * Apply TD-IDF (look this up on the internet)
+    * Apply TF-IDF (look this up on the internet)
