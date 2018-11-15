@@ -223,7 +223,7 @@ Validation acc: 0.625
 
 A perfect validation loss would be 0, and a perfect validation accuracy would be 1 (or 100 %).
 
-Was the validation accuracy bad? Try to tweak the following parameters and see how much you can improve the validation accuracy:
+Was the validation accuracy bad? Try to tweak the following parameters and see how much you can improve the validation accuracy (you should be able to exceed 90 % accuracy):
 
 * `momentum` (keep it somewhere between 0 and 0.99)
 * `epochs` (keep it somewhere between 20 and 500)
@@ -242,6 +242,19 @@ output_vector = output_vectors[0]
 
 print('Output vector: {}'.format(str(output_vector)))
 print('Target vector: {}'.format(str(target_vectors[-1])))
+```
+
+It may print something like this:
+
+```
+The last video (in the validation set):
+{'relevant_topics': ['/m/0bzvm2'],
+ 'tags': [],
+ 'target_category_id': 3,
+ 'title': "PTL Presents: Dyrus' Dome",
+ 'topics': ['/m/0x1_g_7']}
+Output vector: [0.4169381  0.20512761 0.3779343 ]
+Target vector: [0 0 1]
 ```
 
 If the model was wrong, why do you think it failed? What can you do to make your model more robust in this case? Discuss with other people.
